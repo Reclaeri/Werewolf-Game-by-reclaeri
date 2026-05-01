@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Werewolf: Moonlit Conspiracy | Game Serigala</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 30% 20%, #0a0f1f, #020408);
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f0ede8;
+        }
+
+        .game-wrapper {
+            max-width: 580px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(8, 18, 28, 0.6);
+            backdrop-filter: blur(16px);
+            border-radius: 56px;
+            padding: 20px 18px 32px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 180, 80, 0.35);
+            transition: all 0.2s;
+        }
+
+        .section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+            width: 100%;
+            animation: fadeSlide 0.35s ease-out;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffe0b5, #ffa559, #ff6a3d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            letter-spacing: -0.3px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background: linear-gradient(to right, #ffdead, #ffb347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            margin: 8px 0;
+            color: #ffbc7a;
+        }
+
+        .input-group {
+            background: rgba(0, 0, 0, 0.55);
+            border-radius: 60px;
+            padding: 8px 18px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid rgba(255, 170, 70, 0.5);
+        }
+
+        .input-group label {
+            font-weight: 600;
+            background: #2a3548;
+            padding: 5px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+
+        input {
+            background: #0e1525;
+            border: 1px solid #ff9f4a;
+            padding: 8px 14px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .role-check {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 8px 14px;
+            border-radius: 50px;
+            flex-wrap: wrap;
+        }
+
+        .role-check label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #1f2a3c;
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+        }
+
+        .role-check input {
+            width: 18px;
+            transform: scale(1.1);
+        }
+
+        #nameInputs {
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 40px;
+            padding: 12px;
+            width: 100%;
+            max-height: 250px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .name-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #131e2c;
+            border-radius: 60px;
+            padding: 5px 14px;
+            border: 1px solid #ffb34760;
+        }
+
+        .name-row span {
+            font-weight: bold;
+            width: 30px;
+            color: #ffbc70;
+        }
+
+        .name-row input {
+            flex: 1;
+            text-align: left;
+            background: #0a111c;
+        }
+
+        .btn-glow {
+            background: linear-gradient(100deg, #d84c22, #a23112);
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 60px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #561a08;
+            transition: transform 0.07s linear, box-shadow 0.1s;
+            width: fit-content;
+        }
+
+        .btn-glow:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #561a08;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            width: 260px;
+            height: 340px;
+            cursor: pointer;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            transform-style: preserve-3d;
+            border-radius: 28px;
+        }
+
+        .card.flip .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            backface-visibility: hidden;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-front {
+            background: linear-gradient(145deg, #1a2535, #0e141f);
+            border: 2px solid #ffae5a;
+            font-size: 4rem;
+            gap: 10px;
+        }
+
+        .card-back {
+            background: radial-gradient(circle at 30% 25%, #801f2d, #2e040a);
+            transform: rotateY(180deg);
+            gap: 12px;
+            border: 1px solid #ffbc6e;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .players-grid {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .player-card {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 14px 18px;
+            border-left: 8px solid #ff9f4a;
+            text-align: center;
+        }
+
+        .flex-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 12px 0 8px;
+        }
+
+        button {
+            background: #2c3f5c;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.1s;
+            font-size: 0.85rem;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        .timer-bar {
+            width: 100%;
+            height: 6px;
+            background: #2c2f3a;
+            border-radius: 10px;
+            margin-top: 14px;
+            overflow: hidden;
+        }
+
+        .timer-fill {
+            width: 100%;
+            height: 100%;
+            background: #ff914d;
+            border-radius: 10px;
+            transition: width 0.05s linear;
+        }
+
+        .night-log {
+            background: #020617b3;
+            border-radius: 32px;
+            padding: 12px;
+            font-size: 0.85rem;
+            text-align: center;
+            margin: 8px 0;
+            border: 1px solid #ffb34760;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(14px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #1f2a38, #111a24);
+            border-radius: 48px;
+            padding: 28px 20px;
+            max-width: 380px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid #ffbc6e;
+            animation: zoomIn 0.2s ease;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-content::-webkit-scrollbar {
+            width: 4px;
+        }
+        .modal-content::-webkit-scrollbar-track {
+            background: #1f2a38;
+            border-radius: 10px;
+        }
+        .modal-content::-webkit-scrollbar-thumb {
+            background: #ff9f4a;
+            border-radius: 10px;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-icon {
+            font-size: 3.5rem;
+            margin-bottom: 8px;
+        }
+
+        .modal-title {
+            font-size: 1.7rem;
+            font-weight: bold;
+        }
+
+        .modal-message {
+            margin: 16px 0;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        .modal-message p {
+            margin: 10px 0;
+        }
+
+        .modal-message ul, .modal-message ol {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+
+        .modal-message li {
+            margin: 6px 0;
+        }
+
+        .role-tag {
+            display: inline-block;
+            background: #2a3548;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 2px;
+        }
+
+        .modal-btn {
+            background: #ff914d;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        #winnerScreen {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.96);
+            backdrop-filter: blur(20px);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1100;
+        }
+
+        .winner-card {
+            background: #1e192b;
+            border-radius: 64px;
+            padding: 28px 32px;
+            text-align: center;
+            border: 3px solid #ffcd94;
+            animation: floatWin 0.4s;
+        }
+
+        @keyframes floatWin {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .info-text {
+            font-size: 0.7rem;
+            color: #ffbc7a;
+            margin-top: 6px;
+        }
+
+        .tutorial-badge {
+            background: #ff914d20;
+            border: 1px solid #ff914d;
+            border-radius: 40px;
+            padding: 6px 14px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tutorial-badge:hover {
+            background: #ff914d40;
+        }
+    </style>
+</head>
+<body>
+<div class="game-wrapper">
+    <div id="setup" class="section">
+        <h1>🐺 WEREWOLF · MOON CURSE 🌕</h1>
+        <div class="button-group">
+            <button class="tutorial-badge" onclick="showTutorial()">📖 Cara Main</button>
+        </div>
+        <div class="input-group"><label>👥 Pemain (6-14)</label><input id="totalPlayer" type="number" value="7" min="6" max="14"></div>
+        <div class="input-group"><label>🐺 Werewolf</label><input id="ww" type="number" value="2" min="1" max="6"></div>
+        <div class="role-check">
+            <label><input type="checkbox" id="enableSeer" checked> 🔮 Seer</label>
+            <label><input type="checkbox" id="enablePolice" checked> 🔫 Police</label>
+            <label><input type="checkbox" id="enableDoctor" checked> 🩺 Doctor</label>
+        </div>
+        <div id="nameInputs"></div>
+        <div class="button-group">
+            <button class="btn-glow" onclick="startSetup()">🌙 MULAI PERMAINAN 🌙</button>
+        </div>
+    </div>
+
+    <div id="cards" class="section hidden">
+        <h2>✨ Kartu Takdir ✨</h2>
+        <div class="card" id="cardElement" onclick="flipCard()">
+            <div class="card-inner">
+                <div class="card-front">🎴❓</div>
+                <div class="card-back">🃟</div>
+            </div>
+        </div>
+        <p id="roleText" style="background:#00000077; padding:8px 18px; border-radius:60px;"></p>
+        <button class="btn-glow" style="background:#3b2b40;" onclick="nextPlayer()">➡️ Lanjutkan ⬅️</button>
+        <p class="info-text">👆 Klik kartu — lihat peran & sesama serigala</p>
+    </div>
+
+    <div id="game" class="section hidden">
+        <h2 id="phase">🌕 MALAM BERDARAH</h2>
+        <div id="playersDiv" class="players-grid"></div>
+    </div>
+</div>
+
+<div id="winnerScreen"><div class="winner-card"><h1 id="winnerText">✨ PEMENANG ✨</h1><button class="btn-glow" onclick="restartGame()">🔄 Main Lagi 🔄</button></div></div>
+<div id="gameModal" class="modal-overlay">
+    <div class="modal-content">
+        <div id="modalIcon" class="modal-icon">🔮</div>
+        <div id="modalTitle" class="modal-title">Info</div>
+        <div id="modalMessage" class="modal-message"></div>
+        <button id="modalCloseBtn" class="modal-btn">Tutup</button>
+    </div>
+</div>
+
+<script>
+    // ======================= STATE =======================
+    let players = [], roles = [], currentPlayerIdx = 0, revealed = false;
+    let nightLog = [], killTarget = null, votes = {};
+    let werewolfIndices = [], singleKillUsed = false;
+    let nightStepIndex = 0, waitingForAction = false, activeTimer = null;
+    let doctorReviveUsed = false, pendingReviveTarget = null;
+    let skipVoteCount = 0; // Menghitung jumlah SKIP
+
+    const roleIcon = { "Werewolf": "🐺🌕", "Seer": "🔮🧙", "Police": "🔫👮", "Doctor": "🩺⚕️", "Villager": "🌾🙂" };
+    const roleSimple = { "Werewolf": "Serigala", "Seer": "Peramal", "Police": "Polisi", "Doctor": "Dokter", "Villager": "Petani" };
+
+    // DOM Elements
+    const setupDiv = document.getElementById('setup'), cardsDiv = document.getElementById('cards'), gameDiv = document.getElementById('game');
+    const totalPlayerInput = document.getElementById('totalPlayer'), wwInput = document.getElementById('ww');
+    const enableSeer = document.getElementById('enableSeer'), enablePolice = document.getElementById('enablePolice'), enableDoctor = document.getElementById('enableDoctor');
+    const nameInputsDiv = document.getElementById('nameInputs'), cardElement = document.getElementById('cardElement'), roleTextSpan = document.getElementById('roleText');
+    const phaseEl = document.getElementById('phase'), playersDiv = document.getElementById('playersDiv'), winnerScreen = document.getElementById('winnerScreen'), winnerTextSpan = document.getElementById('winnerText');
+    const modalOverlay = document.getElementById('gameModal'), modalIcon = document.getElementById('modalIcon'), modalTitle = document.getElementById('modalTitle'), modalMessage = document.getElementById('modalMessage'), modalCloseBtn = document.getElementById('modalCloseBtn');
+
+    function showModal(icon, title, msg, onClose = null) {
+        modalIcon.innerText = icon; modalTitle.innerText = title; modalMessage.innerHTML = msg;
+        modalOverlay.style.display = 'flex';
+        const handler = () => { modalOverlay.style.display = 'none'; modalCloseBtn.removeEventListener('click', handler); if (onClose) onClose(); };
+        modalCloseBtn.addEventListener('click', handler, { once: true });
+    }
+
+    // ======================= TUTORIAL / CARA MAIN =======================
+    function showTutorial() {
+        const tutorialHTML = `
+            <p><strong>🐺 WEREWOLF - Cara Bermain</strong></p>
+            <p>Game ini adalah permainan deduksi sosial. Pemain dibagi menjadi dua tim: <span class="role-tag">🐺 Serigala</span> dan <span class="role-tag">🌾 Desa</span>.</p>
+            
+            <p><strong>🎲 ALUR PERMAINAN:</strong></p>
+            <ol>
+                <li><strong>Setup:</strong> Atur jumlah pemain (min. 6) dan jumlah Werewolf.</li>
+                <li><strong>Lihat Kartu Role:</strong> Klik kartu untuk melihat peranmu.</li>
+                <li><strong>Fase Malam (5 detik):</strong> Setiap role melakukan aksinya masing-masing.</li>
+                <li><strong>Fase Pagi & Voting:</strong> Hasil malam diumumkan, lalu semua pemain voting. Pilih SKIP jika tidak ingin memilih.</li>
+                <li><strong>Aturan Voting:</strong> Jika suara SKIP terbanyak atau seri → TIDAK ADA yang dieksekusi!</li>
+                <li><strong>Pemenang:</strong> Desa menang jika semua Werewolf mati. Werewolf menang jika jumlah mereka ≥ warga desa.</li>
+            </ol>
+            
+            <p><strong>📜 ATURAN PENTING:</strong></p>
+            <ul>
+                <li>✔ Werewolf hanya bisa membunuh <strong>1 orang per malam</strong>.</li>
+                <li>✔ Werewolf <strong>TIDAK BISA</strong> membunuh sesama werewolf.</li>
+                <li>✔ Petani <strong>WAJIB KLIK TOMBOL</strong> "BERJAGA".</li>
+                <li>✔ Setiap role punya waktu <strong>5 detik</strong> untuk bertindak.</li>
+                <li>✔ Jika suara SKIP terbanyak → tidak ada yang dieksekusi!</li>
+            </ul>
+            
+            <p><strong>🎭 PERAN SPESIAL:</strong></p>
+            <ul>
+                <li>🔮 <strong>Seer:</strong> Melihat peran pemain lain.</li>
+                <li>🔫 <strong>Police:</strong> Tembak seseorang. Jika kena Werewolf → mati. Jika salah → polisi mati.</li>
+                <li>🩺 <strong>Doctor:</strong> Menghidupkan 1 pemain mati (sekali game).</li>
+                <li>🐺 <strong>Werewolf:</strong> Membunuh 1 orang/malam.</li>
+                <li>🌾 <strong>Petani:</strong> Tidak punya kemampuan khusus.</li>
+            </ul>
+            <p><em>Selamat bermain! 🌕</em></p>
+        `;
+        showModal("📖", "Panduan Cara Main", tutorialHTML);
+    }
+
+    function generateNames() {
+        let total = Math.min(14, Math.max(6, +totalPlayerInput.value));
+        totalPlayerInput.value = total;
+        nameInputsDiv.innerHTML = `<h3 style="margin:0 0 8px 0; font-size:0.9rem;">📝 Nama Pemain</h3>`;
+        const defaultNames = ["Luna", "Aldric", "Mira", "Kael", "Sera", "Bjorn", "Elara", "Darius", "Fenris", "Lyra", "Orion", "Selene", "Igor", "Nyx"];
+        for (let i = 0; i < total; i++) {
+            nameInputsDiv.innerHTML += `<div class="name-row"><span>${i + 1}.</span><input id="name_${i}" placeholder="Pemain ${i + 1}" value="${defaultNames[i % defaultNames.length]}"></div>`;
+        }
+    }
+    totalPlayerInput.addEventListener('input', generateNames);
+    generateNames();
+
+    function resetGame() {
+        players = []; roles = []; currentPlayerIdx = 0; revealed = false; nightLog = []; killTarget = null; votes = {};
+        werewolfIndices = []; singleKillUsed = false; doctorReviveUsed = false; pendingReviveTarget = null; skipVoteCount = 0;
+        if (activeTimer) clearTimeout(activeTimer); waitingForAction = false;
+    }
+
+    function startSetup() {
+        resetGame();
+        let total = +totalPlayerInput.value, wwCount = +wwInput.value;
+        let hasSeer = enableSeer.checked, hasPolice = enablePolice.checked, hasDoctor = enableDoctor.checked;
+        if (total < 6) { showModal("⚠️", "Error", "Minimal pemain adalah 6 orang!"); return; }
+        if (total > 14) { showModal("⚠️", "Error", "Maksimal 14 pemain!"); return; }
+        if (wwCount < 1) { showModal("⚠️", "Error", "Harus ada Werewolf!"); return; }
+        if (wwCount > Math.floor(total / 2)) { showModal("⚠️", "Balance", `Werewolf maksimal ${Math.floor(total / 2)}`); return; }
+
+        let roleList = [];
+        for (let i = 0; i < wwCount; i++) roleList.push("Werewolf");
+        if (hasSeer) roleList.push("Seer");
+        if (hasPolice) roleList.push("Police");
+        if (hasDoctor) roleList.push("Doctor");
+        let villagersNeeded = total - roleList.length;
+        if (villagersNeeded < 0) { showModal("⚠️", "Terlalu banyak role", "Kurangi Werewolf atau matikan role spesial"); return; }
+        for (let i = 0; i < villagersNeeded; i++) roleList.push("Villager");
+        for (let i = roleList.length - 1; i > 0; i--) { let j = Math.floor(Math.random() * (i + 1)); [roleList[i], roleList[j]] = [roleList[j], roleList[i]]; }
+        roles = roleList;
+        werewolfIndices = roles.map((r, i) => r === "Werewolf" ? i : null).filter(i => i !== null);
+        players = [];
+        for (let i = 0; i < total; i++) {
+            let input = document.getElementById("name_" + i);
+            let name = input ? input.value.trim() : `Pemain ${i + 1}`;
+            if (name === "") name = `Pemain ${i + 1}`;
+            players.push({ name, alive: true });
+        }
+        setupDiv.classList.add("hidden");
+        cardsDiv.classList.remove("hidden");
+        currentPlayerIdx = 0; revealed = false;
+        renderCard();
+    }
+
+    function renderCard() {
+        let role = roles[currentPlayerIdx];
+        let extra = "";
+        if (role === "Werewolf" && werewolfIndices.length > 1) {
+            let fellow = werewolfIndices.filter(i => i !== currentPlayerIdx).map(i => players[i].name).join(', ');
+            extra = `<small style="display:block; margin-top:8px;">🐺 Rekan: ${fellow}</small>`;
+        }
+        cardElement.innerHTML = `<div class="card-inner"><div class="card-front">🎴<br><span style="font-size:1rem;">Kartu Role</span></div><div class="card-back"><div style="font-size:3rem;">${roleIcon[role]}</div><div style="font-size:1.2rem; font-weight:bold;">${roleSimple[role]}</div>${extra}</div></div>`;
+        if (cardElement.classList.contains("flip")) cardElement.classList.remove("flip");
+        roleTextSpan.innerText = ""; revealed = false;
+    }
+
+    function flipCard() {
+        if (revealed) return;
+        let role = roles[currentPlayerIdx];
+        cardElement.classList.add("flip");
+        let add = "";
+        if (role === "Werewolf" && werewolfIndices.length > 1) {
+            let fellow = werewolfIndices.filter(i => i !== currentPlayerIdx).map(i => players[i].name).join(', ');
+            add = ` (Rekan: ${fellow})`;
+        }
+        roleTextSpan.innerHTML = `🎲 ${players[currentPlayerIdx].name} · ${roleIcon[role]} <strong>${roleSimple[role]}</strong>${add}`;
+        revealed = true;
+    }
+
+    function nextPlayer() {
+        if (!revealed) { showModal("🃏", "Perhatian", "Klik kartu dulu!"); return; }
+        currentPlayerIdx++;
+        if (currentPlayerIdx >= players.length) startNightPhase();
+        else renderCard();
+    }
+
+    // ======================= NIGHT PHASE =======================
+    function startNightPhase() { 
+        cardsDiv.classList.add("hidden"); 
+        gameDiv.classList.remove("hidden"); 
+        phaseEl.innerText = "🌙 MALAM · Waktu 5 detik per peran 🌙"; 
+        nightLog = []; 
+        killTarget = null; 
+        singleKillUsed = false; 
+        pendingReviveTarget = null; 
+        nightStepIndex = 0; 
+        waitingForAction = false; 
+        proceedNightTurn(); 
+    }
+    
+    function proceedNightTurn() { 
+        if (waitingForAction) return; 
+        while (nightStepIndex < players.length && !players[nightStepIndex].alive) nightStepIndex++; 
+        if (nightStepIndex >= players.length) { 
+            executeMorning(); 
+            return; 
+        } 
+        let idx = nightStepIndex, role = roles[idx]; 
+        playersDiv.innerHTML = `<div class="player-card"><strong>${players[idx].name}</strong> ${roleIcon[role]} — ${roleSimple[role]}<div class="timer-bar"><div id="timerFill" class="timer-fill" style="width:100%"></div></div><div id="actionMessage" style="margin-top:8px;">⏳ 5 detik aksi...</div></div><div id="actionContainer" class="flex-buttons"></div>`; 
+        let actionContainer = document.getElementById("actionContainer"), actionCompleted = false, timeoutId = null; 
+        const finishTurn = (autoSkip = false) => { 
+            if (actionCompleted) return; 
+            actionCompleted = true; 
+            clearTimeout(activeTimer); 
+            if (timeoutId) clearTimeout(timeoutId); 
+            waitingForAction = false; 
+            setTimeout(() => { nightStepIndex++; proceedNightTurn(); }, autoSkip ? 600 : 100); 
+        }; 
+        const startTime = Date.now(); 
+        const updateBar = () => { 
+            if (actionCompleted) return; 
+            let elapsed = (Date.now() - startTime) / 1000, remaining = Math.max(0, 5 - elapsed), percent = (remaining / 5) * 100; 
+            let fill = document.getElementById("timerFill"); 
+            if (fill) fill.style.width = `${percent}%`; 
+            if (remaining <= 0 && !actionCompleted) finishTurn(true); 
+            else if (!actionCompleted) requestAnimationFrame(updateBar); 
+        }; 
+        requestAnimationFrame(updateBar); 
+        timeoutId = setTimeout(() => { if (!actionCompleted) finishTurn(true); }, 5000); 
+        waitingForAction = true; 
+        if (role === "Villager") { 
+            let msgDiv = document.getElementById("actionMessage"); 
+            if (msgDiv) msgDiv.innerText = "🌾 Klik 'BERJAGA' untuk menyelesaikan giliran"; 
+            let btn = document.createElement("button"); 
+            btn.innerText = "🌾 BERJAGA (klik untuk lanjut)"; 
+            btn.style.background = "#3e6b47"; 
+            btn.onclick = () => { if (waitingForAction) finishTurn(false); }; 
+            actionContainer.appendChild(btn); 
+        } else if (role === "Seer") renderSeerActions(actionContainer, idx, finishTurn); 
+        else if (role === "Police") renderPoliceActions(actionContainer, idx, finishTurn); 
+        else if (role === "Doctor") renderDoctorActions(actionContainer, idx, finishTurn); 
+        else if (role === "Werewolf") renderWerewolfActions(actionContainer, idx, finishTurn); 
+    }
+    
+    function renderSeerActions(container, seerIdx, finishTurn) { 
+        document.getElementById("actionMessage").innerText = "🔮 Pilih seseorang: lihat perannya"; 
+        players.forEach((p, idx) => { 
+            if (p.alive && idx !== seerIdx) { 
+                let btn = document.createElement("button"); 
+                btn.innerText = `🔍 ${p.name}`; 
+                btn.onclick = () => { 
+                    if (waitingForAction) showModal("🔮", "Ramalan", `${p.name} adalah ${roleIcon[roles[idx]]} ${roleSimple[roles[idx]]}`, () => finishTurn(false)); 
+                }; 
+                container.appendChild(btn); 
+            } 
+        }); 
+        let skip = document.createElement("button"); 
+        skip.innerText = "⏭️ Skip"; 
+        skip.onclick = () => { if (waitingForAction) finishTurn(false); }; 
+        container.appendChild(skip); 
+    }
+    
+    function renderPoliceActions(container, policeIdx, finishTurn) { 
+        document.getElementById("actionMessage").innerText = "🔫 Tembak seseorang atau abstain"; 
+        let shoot = document.createElement("button"); 
+        shoot.innerText = "🔫 TEMBAK"; 
+        shoot.style.background = "#b52b1e"; 
+        let abstain = document.createElement("button"); 
+        abstain.innerText = "🛡️ Absen"; 
+        shoot.onclick = () => { 
+            if (!waitingForAction) return; 
+            showTargetSelection("🔫 Pilih target tembakan", (targetIdx) => { 
+                if (roles[targetIdx] === "Werewolf") { 
+                    players[targetIdx].alive = false; 
+                    nightLog.push(`🔫 ${players[policeIdx].name} (Polisi) menembak mati Serigala!`); 
+                    showModal("🔫", "Berhasil", `${players[targetIdx].name} adalah SERIGALA!`, () => finishTurn(false)); 
+                } else { 
+                    players[targetIdx].alive = false; 
+                    players[policeIdx].alive = false; 
+                    nightLog.push(`💀 ${players[policeIdx].name} salah tembak, polisi mati!`); 
+                    showModal("💀", "Gagal", `${players[targetIdx].name} warga biasa. Polisi tewas.`, () => finishTurn(false)); 
+                } 
+            }, finishTurn); 
+        }; 
+        abstain.onclick = () => { if (waitingForAction) finishTurn(false); }; 
+        container.appendChild(shoot); 
+        container.appendChild(abstain); 
+    }
+    
+    function renderDoctorActions(container, doctorIdx, finishTurn) { 
+        let msgDiv = document.getElementById("actionMessage"); 
+        if (doctorReviveUsed) { 
+            msgDiv.innerText = "🩺 Skill revive sudah terpakai!"; 
+            let skip = document.createElement("button"); 
+            skip.innerText = "⏭️ Skip"; 
+            skip.onclick = () => { if (waitingForAction) finishTurn(false); }; 
+            container.appendChild(skip); 
+            return; 
+        } 
+        msgDiv.innerText = "🩺 Pilih 1 pemain MATI untuk dihidupkan (sekali game)"; 
+        let deadPlayers = players.map((p, i) => p.alive ? null : { name: p.name, idx: i }).filter(v => v !== null); 
+        if (deadPlayers.length === 0) { 
+            let skip = document.createElement("button"); 
+            skip.innerText = "⏭️ Tidak ada yg mati"; 
+            skip.onclick = () => { if (waitingForAction) finishTurn(false); }; 
+            container.appendChild(skip); 
+            return; 
+        } 
+        deadPlayers.forEach(dp => { 
+            let btn = document.createElement("button"); 
+            btn.innerText = `🩺 Hidupkan ${dp.name}`; 
+            btn.onclick = () => { 
+                if (!waitingForAction) return; 
+                pendingReviveTarget = dp.idx; 
+                doctorReviveUsed = true; 
+                nightLog.push(`🩺 Dokter ${players[doctorIdx].name} menghidupkan ${dp.name}!`); 
+                showModal("🩺", "Keajaiban!", `${dp.name} kembali ke kehidupan!`, () => finishTurn(false)); 
+            }; 
+            container.appendChild(btn); 
+        }); 
+        let skipBtn = document.createElement("button"); 
+        skipBtn.innerText = "⏭️ Skip"; 
+        skipBtn.onclick = () => { if (waitingForAction) finishTurn(false); }; 
+        container.appendChild(skipBtn); 
+    }
+    
+    function renderWerewolfActions(container, wolfIdx, finishTurn) { 
+        let msgDiv = document.getElementById("actionMessage"); 
+        if (singleKillUsed) { 
+            msgDiv.innerText = "🐺 Malam ini sudah membunuh! (hanya 1 korban)"; 
+            let skip = document.createElement("button"); 
+            skip.innerText = "🌙 Skip"; 
+            skip.onclick = () => { if (waitingForAction) finishTurn(false); }; 
+            container.appendChild(skip); 
+            return; 
+        } 
+        msgDiv.innerText = "🐺 Pilih korban bunuh (hanya 1 per malam, tidak bisa bunuh sesama)"; 
+        let killBtn = document.createElement("button"); 
+        killBtn.innerText = "🔪 BUNUH"; 
+        killBtn.style.background = "#8b0000"; 
+        let skipBtn = document.createElement("button"); 
+        skipBtn.innerText = "🌙 Skip (tidak bunuh)"; 
+        killBtn.onclick = () => { 
+            if (!waitingForAction) return; 
+            showTargetSelection("🐺 Pilih korban", (targetIdx) => { 
+                if (roles[targetIdx] === "Werewolf") { 
+                    showModal("🐺", "Dilarang", "Tidak bisa bunuh sesama serigala!", () => finishTurn(false)); 
+                    return; 
+                } 
+                killTarget = targetIdx; 
+                singleKillUsed = true; 
+                nightLog.push(`🐺 Serigala membunuh ${players[targetIdx].name}`); 
+                showModal("🔪", "Korban", `${players[targetIdx].name} akan tewas pagi ini.`, () => finishTurn(false)); 
+            }, finishTurn); 
+        }; 
+        skipBtn.onclick = () => { if (waitingForAction) finishTurn(false); }; 
+        container.appendChild(killBtn); 
+        container.appendChild(skipBtn); 
+    }
+    
+    function showTargetSelection(promptMsg, onSelect, onCancel) { 
+        if (!waitingForAction) return; 
+        clearTimeout(activeTimer); 
+        const container = document.getElementById("actionContainer"); 
+        const msgDiv = document.getElementById("actionMessage"); 
+        if (msgDiv) msgDiv.innerText = promptMsg; 
+        container.innerHTML = ""; 
+        players.forEach((p, idx) => { 
+            if (p.alive && idx !== nightStepIndex) { 
+                let btn = document.createElement("button"); 
+                btn.innerText = p.name; 
+                btn.onclick = () => { container.innerHTML = ""; onSelect(idx); }; 
+                container.appendChild(btn); 
+            } 
+        }); 
+        let back = document.createElement("button"); 
+        back.innerText = "↩️ Batal"; 
+        back.onclick = () => { container.innerHTML = ""; onCancel(false); }; 
+        container.appendChild(back); 
+        activeTimer = setTimeout(() => { if (container.innerHTML !== "") { container.innerHTML = ""; onCancel(true); } }, 5000); 
+    }
+    
+    function executeMorning() { 
+        if (pendingReviveTarget !== null && !players[pendingReviveTarget].alive) { 
+            players[pendingReviveTarget].alive = true; 
+            nightLog.push(`🩺 ${players[pendingReviveTarget].name} dihidupkan oleh Dokter!`); 
+            pendingReviveTarget = null; 
+        } 
+        if (killTarget !== null && players[killTarget] && players[killTarget].alive) { 
+            players[killTarget].alive = false; 
+            nightLog.push(`💀 ${players[killTarget].name} ditemukan tewas!`); 
+        } 
+        if (checkWinImmediate()) return; 
+        showMorningVote(); 
+    }
+    
+    function showMorningVote() { 
+        phaseEl.innerText = "☀️ VOTING · Pengadilan Rakyat (SKIP tersedia) ☀️"; 
+        playersDiv.innerHTML = `<div class="night-log">📜 Kejadian malam:<br>${nightLog.map(l => `⚡ ${l}`).join("<br>") || "🌙 Malam tenang..."}</div><button class="btn-glow" id="startVoteBtn" style="background:#2c5a2e;">🗳️ Mulai Voting</button>`; 
+        document.getElementById("startVoteBtn")?.addEventListener("click", () => startVotingProcess()); 
+    }
+    
+    function startVotingProcess() { 
+        votes = {}; 
+        skipVoteCount = 0;
+        phaseEl.innerText = "🗳️ VOTING · Pilih tersangka atau SKIP"; 
+        currentPlayerIdx = 0; 
+        nextVoter(); 
+    }
+    
+    function nextVoter() { 
+        while (currentPlayerIdx < players.length && !players[currentPlayerIdx].alive) currentPlayerIdx++; 
+        if (currentPlayerIdx >= players.length) { 
+            resolveVoting(); 
+            return; 
+        } 
+        let voter = players[currentPlayerIdx]; 
+        playersDiv.innerHTML = `<div class="player-card"><h3>🗳️ ${voter.name} · Pilih tersangka atau SKIP</h3></div><div id="voteContainer" class="flex-buttons"></div>`; 
+        const container = document.getElementById("voteContainer"); 
+
+        let skipBtn = document.createElement("button"); 
+        skipBtn.innerText = "⏭️ SKIP (tidak memilih)"; 
+        skipBtn.style.background = "#5a5a6e"; 
+        skipBtn.onclick = () => { 
+            skipVoteCount++; 
+            currentPlayerIdx++; 
+            nextVoter(); 
+        }; 
+        container.appendChild(skipBtn); 
+
+        players.forEach((p, idx) => { 
+            if (p.alive && idx !== currentPlayerIdx) { 
+                let btn = document.createElement("button"); 
+                btn.innerText = p.name; 
+                btn.onclick = () => { 
+                    votes[idx] = (votes[idx] || 0) + 1; 
+                    currentPlayerIdx++; 
+                    nextVoter(); 
+                }; 
+                container.appendChild(btn); 
+            } 
+        }); 
+    }
+    
+    function resolveVoting() { 
+        let maxVotes = -1, eliminatedIdx = null; 
+        for (let idx in votes) { 
+            if (votes[idx] > maxVotes) { 
+                maxVotes = votes[idx]; 
+                eliminatedIdx = parseInt(idx); 
+            } 
+        } 
+        
+        // ATURAN BARU: Jika jumlah SKIP lebih besar dari suara terbanyak untuk seseorang, atau sama dengan, maka TIDAK ADA EKSEKUSI
+        let totalVoters = players.filter(p => p.alive).length;
+        let isSkipWinner = (skipVoteCount >= maxVotes && maxVotes > -1) || (skipVoteCount > maxVotes);
+        
+        if (eliminatedIdx !== null && players[eliminatedIdx] && players[eliminatedIdx].alive && maxVotes > 0 && !isSkipWinner) { 
+            players[eliminatedIdx].alive = false; 
+            playersDiv.innerHTML = `<div class="night-log">⚖️ Hasil voting: ${players[eliminatedIdx].name} dieksekusi (${maxVotes} suara)! SKIP: ${skipVoteCount} suara</div>`; 
+        } else { 
+            playersDiv.innerHTML = `<div class="night-log">🤝 SKIP menang (${skipVoteCount} suara) atau seri, tidak ada yang meninggal hari ini.</div>`; 
+        } 
+        if (checkWinImmediate()) return; 
+        let nextBtn = document.createElement("button"); 
+        nextBtn.innerText = "🌙 Lanjut Malam"; 
+        nextBtn.className = "btn-glow"; 
+        nextBtn.onclick = () => { 
+            nightStepIndex = 0; 
+            waitingForAction = false; 
+            singleKillUsed = false; 
+            killTarget = null; 
+            startNightPhase(); 
+        }; 
+        playersDiv.appendChild(nextBtn); 
+    }
+    
+    function checkWinImmediate() { 
+        let alivePlayers = players.map((p, i) => ({ alive: p.alive, role: roles[i] })).filter(p => p.alive); 
+        let wwAlive = alivePlayers.filter(p => p.role === "Werewolf").length; 
+        let goodAlive = alivePlayers.length - wwAlive; 
+        if (wwAlive === 0) { showWinner("🌿 DESA MENANG! 🌿\nSemua serigala mati!"); return true; } 
+        if (wwAlive >= goodAlive) { showWinner("🐺 WEREWOLF MENANG! 🐺\nKegelapan menyelimuti desa."); return true; } 
+        return false; 
+    }
+    
+    function showWinner(msg) { winnerTextSpan.innerText = msg; winnerScreen.style.display = "flex"; }
+    
+    function restartGame() { 
+        if (activeTimer) clearTimeout(activeTimer); 
+        winnerScreen.style.display = "none"; 
+        gameDiv.classList.add("hidden"); 
+        cardsDiv.classList.add("hidden"); 
+        setupDiv.classList.remove("hidden"); 
+        resetGame(); 
+        generateNames(); 
+    }
+
+    window.startSetup = startSetup;
+    window.flipCard = flipCard;
+    window.nextPlayer = nextPlayer;
+    window.restartGame = restartGame;
+    window.showTutorial = showTutorial;
+</script>
+</body>
+</html>
